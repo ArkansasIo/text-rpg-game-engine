@@ -414,6 +414,15 @@ const buildMenu = async ({ themeManager, l10nManager }: BuildMenuProps) => {
                 notifyListeners("updateTheme", "dark");
               },
             },
+            {
+              id: "themeUnreal",
+              label: "Unreal Engine 5",
+              type: "checkbox",
+              checked: settings.get(THEME_SETTING_KEY) === "unreal",
+              click() {
+                notifyListeners("updateTheme", "unreal");
+              },
+            },
             ...(pluginThemes.length > 0
               ? ([{ type: "separator" }] as MenuItemConstructorOptions[])
               : []),

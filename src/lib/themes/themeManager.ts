@@ -3,6 +3,7 @@ import darkTheme from "ui/theme/darkTheme";
 import darkThemeWin from "ui/theme/darkThemeWin";
 import lightTheme from "ui/theme/lightTheme";
 import lightThemeWin from "ui/theme/lightThemeWin";
+import unrealTheme from "ui/theme/unrealTheme";
 import { ThemeInterface } from "ui/theme/ThemeInterface";
 import glob from "glob";
 import { promisify } from "util";
@@ -12,17 +13,19 @@ import { merge, cloneDeep } from "lodash";
 
 const globAsync = promisify(glob);
 
-const themeIds = ["dark", "light"] as const;
+const themeIds = ["dark", "light", "unreal"] as const;
 type ThemeId = (typeof themeIds)[number];
 
 const themes: Record<ThemeId, ThemeInterface> = {
   light: lightTheme,
   dark: darkTheme,
+  unreal: unrealTheme,
 };
 
 const windowsThemes: Record<ThemeId, ThemeInterface> = {
   light: lightThemeWin,
   dark: darkThemeWin,
+  unreal: unrealTheme,
 };
 
 const loadThemePlugin = async (
@@ -91,10 +94,12 @@ export class ThemeManager {
       return pluginTheme;
     }
 
-    // If light/dark set manually
+    // If light/dark/unreal set manually
     if (themeId === "light") {
       return this.systemThemes[themeId];
     } else if (themeId === "dark") {
+      return this.systemThemes[themeId];
+    } else if (themeId === "unreal") {
       return this.systemThemes[themeId];
     }
 

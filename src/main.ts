@@ -2106,6 +2106,7 @@ menu.on("updateTheme", (value) => {
   setMenuItemChecked("themeDefault", value === undefined);
   setMenuItemChecked("themeLight", value === "light");
   setMenuItemChecked("themeDark", value === "dark");
+  setMenuItemChecked("themeUnreal", value === "unreal");
   for (const pluginTheme of pluginThemes) {
     setMenuItemChecked(`theme-${pluginTheme.id}`, value === pluginTheme.id);
   }
